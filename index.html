@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Image Text Studio | FlipGear Studios</title>
+    <link rel="stylesheet" href="../toolkit.css" />
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1966373073418570"
+     crossorigin="anonymous"></script>
+  </head>
+  <body data-tool="image-text">
+    <header class="site-header">
+      <a class="brand" href="../../index.html"><img class="brand-logo" src="../../assets/flipgear-logo.png" alt="" aria-hidden="true" /><span>FlipGear Studios</span></a>
+      <nav class="main-nav" aria-label="Main navigation"><a href="../../tools/index.html">Tools</a><a href="../../web-games/index.html">Web Games</a>
+        <a href="../../chaos-twins/index.html">Game Dev</a><a href="../../blog/index.html">Blog</a><a href="../../index.html#build-notes">Build Notes</a></nav>
+      <div class="header-actions"><a href="../../tools/index.html">All Tools</a><a href="../../index.html">Home</a></div>
+    </header>
+    <main class="tool-shell">
+      <section class="tool-top">
+        <div>
+          <a class="back-link" href="../../tools/index.html">&larr; Back to tools</a>
+          <p class="eyebrow">Image Tool</p>
+          <h1>Image Text Studio</h1>
+          <p>Add styled text to any image, drag it into place, rotate it, and export a finished PNG quickly.</p>
+        </div>
+        <div class="button-row">
+          <label class="button primary file-button">Upload Image<input id="textImageUpload" type="file" accept="image/*" /></label>
+          <button class="button" id="addTextLayer">Add Text</button>
+          <button class="button" id="duplicateTextLayer">Duplicate</button>
+          <button class="button" id="downloadTextImage">Download PNG</button>
+        </div>
+      </section>
+<div class="tool-layout">
+        <div>
+          <section class="tool-panel text-studio-panel">
+            <div class="text-studio-grid">
+              <section class="text-canvas-panel">
+                <div class="canvas-toolbar">
+                  <strong>Canvas</strong>
+                  <span id="textImageSize">Demo image</span>
+                </div>
+                <div class="text-canvas-frame checker-bg">
+                  <canvas id="textImageCanvas" aria-label="Image text editor canvas"></canvas>
+                </div>
+              </section>
+              <section class="text-editor-panel">
+                <div class="canvas-toolbar">
+                  <strong>Selected Text</strong>
+                  <span id="textLayerCount">1 layer</span>
+                </div>
+                <div class="text-editor-controls">
+                  <label>Text
+                    <textarea id="textLayerValue" spellcheck="false"></textarea>
+                  </label>
+                  <div class="text-format-row">
+                    <label>Font
+                      <select id="textFontFamily">
+                        <option value="Inter, Arial, sans-serif">Inter</option>
+                        <option value="Impact, Haettenschweiler, sans-serif">Impact</option>
+                        <option value="Georgia, serif">Georgia</option>
+                        <option value="'Trebuchet MS', sans-serif">Trebuchet</option>
+                        <option value="'Courier New', monospace">Courier</option>
+                      </select>
+                    </label>
+                    <label>Align
+                      <select id="textAlign">
+                        <option value="center">Center</option>
+                        <option value="left">Left</option>
+                        <option value="right">Right</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="text-style-row" aria-label="Text style toggles">
+                    <label class="check-option"><input id="textBold" type="checkbox" checked /> Bold</label>
+                    <label class="check-option"><input id="textItalic" type="checkbox" /> Italic</label>
+                    <label class="check-option"><input id="textUppercase" type="checkbox" /> Uppercase</label>
+                    <label class="check-option"><input id="textShadow" type="checkbox" checked /> Shadow</label>
+                    <label class="check-option"><input id="textStroke" type="checkbox" checked /> Stroke</label>
+                  </div>
+                  <div class="text-color-row">
+                    <label>Fill
+                      <input id="textFillColor" type="color" value="#ffffff" />
+                    </label>
+                    <label>Stroke
+                      <input id="textStrokeColor" type="color" value="#10141f" />
+                    </label>
+                    <label>Box
+                      <input id="textBoxColor" type="color" value="#10141f" />
+                    </label>
+                  </div>
+                  <div class="bg-slider-grid text-slider-grid">
+                    <label>Size <span id="textSizeValue">64</span>
+                      <input id="textSize" type="range" min="12" max="220" value="64" />
+                    </label>
+                    <label>Rotate <span id="textRotateValue">0</span>
+                      <input id="textRotation" type="range" min="-180" max="180" value="0" />
+                    </label>
+                    <label>Opacity <span id="textOpacityValue">100</span>
+                      <input id="textOpacity" type="range" min="5" max="100" value="100" />
+                    </label>
+                    <label>Stroke width <span id="textStrokeWidthValue">5</span>
+                      <input id="textStrokeWidth" type="range" min="0" max="24" value="5" />
+                    </label>
+                    <label>Letter spacing <span id="textLetterSpacingValue">0</span>
+                      <input id="textLetterSpacing" type="range" min="0" max="24" value="0" />
+                    </label>
+                    <label>Box padding <span id="textBoxPaddingValue">18</span>
+                      <input id="textBoxPadding" type="range" min="0" max="80" value="18" />
+                    </label>
+                    <label>Box opacity <span id="textBoxOpacityValue">0</span>
+                      <input id="textBoxOpacity" type="range" min="0" max="100" value="0" />
+                    </label>
+                    <label>Line height <span id="textLineHeightValue">1.05</span>
+                      <input id="textLineHeight" type="range" min="80" max="180" value="105" />
+                    </label>
+                  </div>
+                  <div class="text-layer-actions">
+                    <button class="button" id="bringTextForward">Bring Forward</button>
+                    <button class="button" id="sendTextBackward">Send Backward</button>
+                    <button class="button" id="centerTextLayer">Center</button>
+                    <button class="button" id="deleteTextLayer">Delete</button>
+                  </div>
+                  <p class="tool-note">Drag text directly on the canvas. Use the rotation slider for quick angles, then download the finished PNG.</p>
+                  <p class="status" id="status">Demo loaded. Select a layer, edit text, drag it around, and export.</p>
+                </div>
+              </section>
+            </div>
+          </section>
+        </div>
+        </div>
+    </main>
+    <script src="../toolkit.js"></script>
+  </body>
+</html>
